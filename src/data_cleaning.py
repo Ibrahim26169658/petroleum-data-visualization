@@ -1,6 +1,8 @@
 
 """Petroleum Data Visualization - Data Cleaning and Validation."""
 
+from pathlib import Path
+
 import pandas as pd
 
 
@@ -48,13 +50,13 @@ def clean_dataset(data):
 
     validate_columns(cleaned)
 
-    # Convert dates.
+    # Convert dates to datetime.
     cleaned["date"] = pd.to_datetime(
         cleaned["date"],
         errors="coerce"
     )
 
-    # Remove missing dates.
+    # Remove records with missing dates or well names.
     cleaned = cleaned.dropna(
         subset=["date", "well_name"]
     )
@@ -68,14 +70,14 @@ def clean_dataset(data):
         cleaned["well_name"] != ""
     ]
 
-    # Convert essential numerical columns.
+    # Convert numerical columns.
     for column in NUMERIC_COLUMNS:
         cleaned[column] = pd.to_numeric(
             cleaned[column],
             errors="coerce"
         )
 
-    # Remove invalid numerical records.
+    # Remove records with invalid numerical values.
     cleaned = cleaned.dropna(
         subset=NUMERIC_COLUMNS
     )
@@ -95,7 +97,7 @@ def clean_dataset(data):
         cleaned["flowing_pressure"] > 0
     ]
 
-    # Recalculate water cut from oil and water rates.
+    # Recalculate water cut using oil and water rates.
     total_liquid = (
         cleaned["oil_rate"] + cleaned["water_rate"]
     )
@@ -142,18 +144,33 @@ def generate_quality_report(original, cleaned):
 
 if __name__ == "__main__":
 
-    input_file = "data/raw/petroleum_production.csv"
-    output_file = "data/processed/cleaned_production.csv"
+    input_file = Path(
+        "data/raw/petroleum_production.csv"
+    )
 
+    output_file = Path(
+        "data/processed/cleaned_production.csv"
+    )
+
+    # Load raw production data.
     raw_data = pd.read_csv(input_file)
 
+    # Clean the dataset.
     cleaned_data = clean_dataset(raw_data)
 
+    # Generate quality report.
     report = generate_quality_report(
         raw_data,
         cleaned_data
     )
 
+    # Create output directory automatically.
+    output_file.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    # Save cleaned dataset.
     cleaned_data.to_csv(
         output_file,
         index=False
@@ -167,3 +184,5 @@ if __name__ == "__main__":
 
     print("\nCLEANED DATA PREVIEW:")
     print(cleaned_data.head())
+
+    print("\nSaved to:", output_file)
