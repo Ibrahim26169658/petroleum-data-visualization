@@ -2,6 +2,8 @@ Petroleum Data Visualization
 
 A Python-based Petroleum Engineering project for generating, cleaning, analyzing, and visualizing simulated oil and gas production data across multiple wells.
 
+⸻
+
 1. Project Overview
 
 Petroleum production data contains important information used to understand well performance, monitor production trends, and compare operating behaviour between wells.
@@ -80,7 +82,7 @@ petroleum-data-visualization/
 ├── LICENSE
 └── .gitignore
 
-Generated datasets are created when the relevant scripts are executed. The data/ directories may therefore be empty before running the project. The six visualization charts are published under reports/figures/.
+Generated datasets and charts are created when the relevant scripts are executed. The data/ and reports/ directories may therefore be empty before running the project.
 
 5. Dataset Description
 
@@ -193,7 +195,9 @@ The data-cleaning module performs the following operations:
 * Removes duplicate well/date records.
 * Sorts records by well and date.
 
-A data quality report records:
+Data Quality Report
+
+The data quality report records:
 
 * Original number of records.
 * Number of cleaned records.
@@ -220,7 +224,7 @@ It also generates cumulative oil production for each well.
 
 9. Production Visualizations
 
-The visualization module generates six charts.
+The visualization module generates six engineering charts.
 
 No.	Visualization	Purpose
 1	Daily Oil Production Trends	Compares daily oil production rates across the five wells
@@ -232,7 +236,7 @@ No.	Visualization	Purpose
 
 All charts include appropriate titles, engineering units, axis labels, and legends where applicable.
 
-Generated Visualization Charts
+Chart Previews
 
 1. Daily Oil Production Trends
 
@@ -246,7 +250,11 @@ Generated Visualization Charts
 
 6. Average Oil Production Rate by Well
 
-The visualization module automatically creates the reports/figures/ directory when generating charts.
+Generated Chart Directory
+
+reports/figures/
+
+The visualization module automatically creates this directory when generating charts.
 
 10. Installation
 
@@ -264,7 +272,7 @@ pip install -r requirements.txt
 
 11. Running the Project
 
-Execute the modules in the following order.
+Execute the modules in the following order from the project root directory.
 
 Step 1: Generate the Raw Dataset
 
