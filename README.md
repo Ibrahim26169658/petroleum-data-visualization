@@ -34,17 +34,21 @@ The main objectives are to:
 
 ## 3. Technologies Used
 
-Technology	Purpose
-Python	Main programming language
-Pandas	Data manipulation and analysis
-NumPy	Numerical operations and simulated data generation
-Matplotlib	Production data visualization
-unittest	Automated testing
-Git and GitHub	Version control and project hosting
-Google Colab	Development and execution environment
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical operations and simulated data generation |
+| Matplotlib | Production data visualization |
+| unittest | Automated testing |
+| Git and GitHub | Version control and project hosting |
+| Google Colab | Development and execution environment |
 
 ## 4. Project Architecture
 
+## 4. Project Architecture
+
+```text
 petroleum-data-visualization/
 │
 ├── data/
@@ -81,7 +85,7 @@ petroleum-data-visualization/
 ├── README.md
 ├── LICENSE
 └── .gitignore
-
+```
 Generated datasets and charts are created when the relevant scripts are executed. The data/ and reports/ directories may therefore be empty before running the project.
 
 ## 5. Dataset Description
@@ -100,14 +104,15 @@ Dataset Size: 150 records and 7 columns.
 
 Dataset Variables
 
-Column	Description	Unit
-date	Production record date	Date
-well_name	Well identification	—
-oil_rate	Daily oil production rate	STB/day
-gas_rate	Daily gas production rate	MSCF/day
-water_rate	Daily water production rate	STB/day
-flowing_pressure	Flowing pressure	psi
-water_cut	Water fraction of total liquid production	%
+| Column | Description | Unit |
+|---|---|---|
+| date | Production record date | Date |
+| well_name | Well identification | — |
+| oil_rate | Daily oil production rate | STB/day |
+| gas_rate | Daily gas production rate | MSCF/day |
+| water_rate | Daily water production rate | STB/day |
+| flowing_pressure | Flowing pressure | psi |
+| water_cut | Water fraction of total liquid production | % |
 
 The dataset generator uses a fixed random seed by default to support reproducible results.
 
@@ -117,9 +122,9 @@ The dataset generator uses a fixed random seed by default to support reproducibl
 
 Water cut represents the proportion of water in total liquid production.
 
-[
-WC(%) = \frac{Q_w}{Q_o+Q_w}\times100
-]
+$$
+WC(\%) = \frac{Q_w}{Q_o+Q_w}\times100
+$$
 
 Where:
 
@@ -128,9 +133,9 @@ Where:
 
 6.2 Total Liquid Production
 
-[
-Q_L=Q_o+Q_w
-]
+$$
+Q_L = Q_o + Q_w
+$$
 
 Where:
 
@@ -142,9 +147,9 @@ Where:
 
 GOR is calculated using total gas production divided by total oil production.
 
-[
-GOR=\frac{G_p}{N_p}
-]
+$$
+GOR = \frac{G_p}{N_p}
+$$
 
 Where:
 
@@ -155,9 +160,9 @@ Unit: MSCF/STB.
 
 6.4 Average Production Rate
 
-[
-Q_{\text{avg}}=\frac{\sum_{i=1}^{n}Q_i}{n}
-]
+$$
+Q_{\text{avg}} = \frac{\sum_{i=1}^{n} Q_i}{n}
+$$
 
 Where:
 
@@ -168,9 +173,9 @@ Where:
 
 Cumulative oil production is calculated by adding daily oil production across successive records for each well.
 
-[
-N_p=\sum_{i=1}^{n}Q_{o,i}\Delta t_i
-]
+$$
+N_p = \sum_{i=1}^{n} Q_{o,i}\Delta t_i
+$$
 
 Where:
 
@@ -226,31 +231,44 @@ It also generates cumulative oil production for each well.
 
 The visualization module generates six engineering charts.
 
-No.	Visualization	Purpose
-1	Daily Oil Production Trends	Compares daily oil production rates across the five wells
-2	Daily Gas Production Trends	Compares daily gas production rates
-3	Daily Water Production Trends	Displays daily water production behaviour
-4	Cumulative Oil Production	Compares cumulative oil production between wells
-5	Daily Water Cut Trends	Displays changes in water cut over time
-6	Average Oil Production Rate by Well	Compares average oil production rates
+| No. | Visualization | Purpose |
+|---|---|---|
+| 1 | Daily Oil Production Trends | Compares daily oil production rates across the five wells |
+| 2 | Daily Gas Production Trends | Compares daily gas production rates |
+| 3 | Daily Water Production Trends | Displays daily water production behaviour |
+| 4 | Cumulative Oil Production | Compares cumulative oil production between wells |
+| 5 | Daily Water Cut Trends | Displays changes in water cut over time |
+| 6 | Average Oil Production Rate by Well | Compares average oil production rates |
 
 All charts include appropriate titles, engineering units, axis labels, and legends where applicable.
 
-Chart Previews
+### Chart Previews
 
-1. Daily Oil Production Trends
+### 1. Daily Oil Production Trends
 
-2. Daily Gas Production Trends
+![Daily Oil Production Trends](reports/figures/oil_production_trend.png)
 
-3. Daily Water Production Trends
+### 2. Daily Gas Production Trends
 
-4. Cumulative Oil Production
+![Daily Gas Production Trends](reports/figures/gas_production_trend.png)
 
-5. Daily Water Cut Trends
+### 3. Daily Water Production Trends
 
-6. Average Oil Production Rate by Well
+![Daily Water Production Trends](reports/figures/water_production_trend.png)
 
-Generated Chart Directory
+### 4. Cumulative Oil Production
+
+![Cumulative Oil Production](reports/figures/cumulative_oil_production.png)
+
+### 5. Daily Water Cut Trends
+
+![Daily Water Cut Trends](reports/figures/water_cut_trend.png)
+
+### 6. Average Oil Production Rate by Well
+
+![Average Oil Production Rate by Well](reports/figures/average_oil_rate_comparison.png)
+
+### Generated Chart Directory
 
 reports/figures/
 
@@ -258,37 +276,51 @@ The visualization module automatically creates this directory when generating ch
 
 ## 10. Installation
 
-Step 1: Clone the Repository
+### Step 1: Clone the Repository
 
+```bash
 git clone https://github.com/Ibrahim26169658/petroleum-data-visualization.git
+```
 
-Step 2: Enter the Project Directory
+### Step 2: Enter the Project Directory
 
+```bash
 cd petroleum-data-visualization
+```
 
-Step 3: Install Dependencies
+### Step 3: Install Dependencies
 
+```bash
 pip install -r requirements.txt
+```
 
 ## 11. Running the Project
 
 Execute the modules in the following order from the project root directory.
 
-Step 1: Generate the Raw Dataset
+### Step 1: Generate the Raw Dataset
 
+```bash
 python src/dataset_generator.py
+```
 
-Step 2: Clean and Validate the Dataset
+### Step 2: Clean and Validate the Dataset
 
+```bash
 python src/data_cleaning.py
+```
 
-Step 3: Analyze Production Performance
+### Step 3: Analyze Production Performance
 
+```bash
 python src/production_analysis.py
+```
 
-Step 4: Generate Visualization Charts
+### Step 4: Generate Visualization Charts
 
+```bash
 python src/visualization.py
+```
 
 The generated datasets are saved under data/, while the six visualization charts are saved under reports/figures/.
 
@@ -296,18 +328,21 @@ The generated datasets are saved under data/, while the six visualization charts
 
 The project uses Python’s built-in unittest framework.
 
-Run All Tests
+### Run All Tests
 
+```bash
 python -m unittest discover -s tests -v
+```
 
-Test Results
+### Test Results
 
-Test Module	Tests Passed
-Dataset Generator	11
-Data Cleaning	13
-Production Analysis	18
-Visualization	11
-Total	53
+| Test Module | Tests Passed |
+|---|---:|
+| Dataset Generator | 11 |
+| Data Cleaning | 13 |
+| Production Analysis | 18 |
+| Visualization | 11 |
+| **Total** | **53** |
 
 Verification Result: 53 passed, 0 failed, 0 errors.
 
@@ -344,14 +379,15 @@ Potential future development includes:
 
 ## 15. Author
 
-Ibrahim Adnan Aminu
+**Ibrahim Adnan Aminu**
 
 Petroleum Engineering
+
 Bayero University Kano, Nigeria
 
-Technical Focus: Petroleum Engineering, Python Programming, Data Analytics, and AI Engineering.
+**Technical Focus:** Petroleum Engineering, Python Programming, Data Analytics, and AI Engineering.
 
-16. Conclusion
+## 16. Conclusion
 
 This project demonstrates how Python can support petroleum engineering data workflows through synthetic dataset generation, data cleaning, production performance analysis, visualization, and automated software testing.
 
