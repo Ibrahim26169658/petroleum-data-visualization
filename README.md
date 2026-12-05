@@ -71,7 +71,6 @@ petroleum-data-visualization/
 │   └── test_visualization.py
 │
 ├── reports/
-│   └
 │       ├── oil_production_trend.png
 │       ├── gas_production_trend.png
 │       ├── water_production_trend.png
