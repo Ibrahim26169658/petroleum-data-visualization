@@ -19,7 +19,6 @@ NUMERIC_COLUMNS = [
     "gas_rate",
     "water_rate",
     "flowing_pressure",
-    "water_cut",
 ]
 
 
@@ -41,23 +40,26 @@ def clean_dataset(data):
     """Clean and validate petroleum production data."""
 
     if not isinstance(data, pd.DataFrame):
-        raise TypeError("Input must be a pandas DataFrame.")
+        raise TypeError(
+            "Input must be a pandas DataFrame."
+        )
 
     cleaned = data.copy()
 
     validate_columns(cleaned)
 
-    # Convert dates to datetime.
+    # Convert dates.
     cleaned["date"] = pd.to_datetime(
         cleaned["date"],
         errors="coerce"
     )
 
-    # Remove records with missing essential information.
+    # Remove missing dates.
     cleaned = cleaned.dropna(
         subset=["date", "well_name"]
     )
 
+    # Clean well names.
     cleaned["well_name"] = (
         cleaned["well_name"].astype(str).str.strip()
     )
@@ -66,26 +68,24 @@ def clean_dataset(data):
         cleaned["well_name"] != ""
     ]
 
-    # Convert numerical columns.
+    # Convert essential numerical columns.
     for column in NUMERIC_COLUMNS:
         cleaned[column] = pd.to_numeric(
             cleaned[column],
             errors="coerce"
         )
 
-    # Remove rows with invalid numerical values.
+    # Remove invalid numerical records.
     cleaned = cleaned.dropna(
         subset=NUMERIC_COLUMNS
     )
 
-    # Remove physically invalid negative values.
-    non_negative_columns = [
+    # Production rates cannot be negative.
+    for column in [
         "oil_rate",
         "gas_rate",
         "water_rate",
-    ]
-
-    for column in non_negative_columns:
+    ]:
         cleaned = cleaned[
             cleaned[column] >= 0
         ]
@@ -95,18 +95,7 @@ def clean_dataset(data):
         cleaned["flowing_pressure"] > 0
     ]
 
-    # Water cut must be between 0 and 100.
-    cleaned = cleaned[
-        cleaned["water_cut"].between(0, 100)
-    ]
-
-    # Remove duplicate well/date records.
-    cleaned = cleaned.drop_duplicates(
-        subset=["date", "well_name"],
-        keep="last"
-    )
-
-    # Recalculate water cut from production rates.
+    # Recalculate water cut from oil and water rates.
     total_liquid = (
         cleaned["oil_rate"] + cleaned["water_rate"]
     )
@@ -117,6 +106,12 @@ def clean_dataset(data):
         .mul(100)
         .fillna(0)
         .round(2)
+    )
+
+    # Remove duplicate well/date records.
+    cleaned = cleaned.drop_duplicates(
+        subset=["date", "well_name"],
+        keep="last"
     )
 
     # Sort records chronologically.
