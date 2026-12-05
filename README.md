@@ -246,27 +246,27 @@ All charts include appropriate titles, engineering units, axis labels, and legen
 
 ### 1. Daily Oil Production Trends
 
-![Daily Oil Production Trends](reports/figures/oil_production_trend.png)
+![Daily Oil Production Trends](reports/oil_production_trend.png)
 
 ### 2. Daily Gas Production Trends
 
-![Daily Gas Production Trends](reports/figures/gas_production_trend.png)
+![Daily Gas Production Trends](reports/gas_production_trend.png)
 
 ### 3. Daily Water Production Trends
 
-![Daily Water Production Trends](reports/figures/water_production_trend.png)
+![Daily Water Production Trends](reports/water_production_trend.png)
 
 ### 4. Cumulative Oil Production
 
-![Cumulative Oil Production](reports/figures/cumulative_oil_production.png)
+![Cumulative Oil Production](reports/cumulative_oil_production.png)
 
 ### 5. Daily Water Cut Trends
 
-![Daily Water Cut Trends](reports/figures/water_cut_trend.png)
+![Daily Water Cut Trends](reports/water_cut_trend.png)
 
 ### 6. Average Oil Production Rate by Well
 
-![Average Oil Production Rate by Well](reports/figures/average_oil_rate_comparison.png)
+![Average Oil Production Rate by Well](reports/average_oil_rate_comparison.png)
 
 ### Generated Chart Directory
 
