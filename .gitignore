@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Additional Python and project files
+*.pyc
+.DS_Store
+
+# Generated project data
+data/raw/*.csv
+data/processed/*.csv
+
+# Generated visualization outputs
+# Keep reports/figures tracked if you want to publish chart evidence
