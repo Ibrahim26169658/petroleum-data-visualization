@@ -2,6 +2,8 @@ Petroleum Data Visualization
 
 A Python-based Petroleum Engineering project for generating, cleaning, analyzing, and visualizing simulated oil and gas production data across multiple wells.
 
+⸻
+
 1. Project Overview
 
 Petroleum production data contains important information used to understand well performance, monitor production trends, and compare operating behaviour between wells.
@@ -15,9 +17,9 @@ This project develops a Python workflow that:
 * Produces six engineering visualization charts.
 * Uses automated unit tests to verify the main functions.
 
-Project classification: Educational Petroleum Engineering and Python portfolio project.
+Project Classification: Educational Petroleum Engineering and Python portfolio project.
 
-Data classification: Synthetic/simulated data, not actual field measurements.
+Data Classification: Synthetic/simulated data, not actual field measurements.
 
 2. Project Objectives
 
@@ -28,7 +30,7 @@ The main objectives are to:
 3. Calculate oil, gas, and water production indicators.
 4. Compare the performance of multiple wells.
 5. Visualize production trends using Python.
-6. demonstrate software testing and structured project development.
+6. Demonstrate software testing and structured project development.
 
 3. Technologies Used
 
@@ -74,13 +76,13 @@ petroleum-data-visualization/
 ├── LICENSE
 └── .gitignore
 
-Generated data and chart files are created when the relevant scripts are executed.
+Generated datasets and charts are created when the relevant scripts are executed. The data/ and reports/ directories may therefore be empty before running the project.
 
 5. Dataset Description
 
 The dataset contains simulated daily production records for five wells over 30 days.
 
-Wells included:
+Wells Included
 
 * TAURA-01
 * TAURA-02
@@ -88,7 +90,9 @@ Wells included:
 * KANO-02
 * BUK-01
 
-Dataset size: 150 records and 7 columns.
+Dataset Size: 150 records and 7 columns.
+
+Dataset Variables
 
 Column	Description	Unit
 date	Production record date	Date
@@ -107,31 +111,68 @@ The dataset generator uses a fixed random seed by default to support reproducibl
 
 Water cut represents the proportion of water in total liquid production.
 
-Water cut (%) = [Water Rate / (Oil Rate + Water Rate)] × 100
+[
+WC(%) = \frac{Q_w}{Q_o+Q_w}\times100
+]
+
+Where:
+
+* (Q_w) = Water production rate.
+* (Q_o) = Oil production rate.
 
 6.2 Total Liquid Production
 
-Total Liquid Rate = Oil Rate + Water Rate
+[
+Q_L=Q_o+Q_w
+]
+
+Where:
+
+* (Q_L) = Total liquid production rate.
+* (Q_o) = Oil production rate.
+* (Q_w) = Water production rate.
 
 6.3 Gas-Oil Ratio (GOR)
 
 GOR is calculated using total gas production divided by total oil production.
 
-GOR = Total Gas Production / Total Oil Production
+[
+GOR=\frac{G_p}{N_p}
+]
+
+Where:
+
+* (G_p) = Total gas production.
+* (N_p) = Total oil production.
 
 Unit: MSCF/STB.
 
 6.4 Average Production Rate
 
-Average Production Rate = Sum of Recorded Production Rates / Number of Records
+[
+Q_{\text{avg}}=\frac{\sum Q_i}{n}
+]
+
+Where:
+
+* (Q_i) = Recorded production rate.
+* (n) = Number of production records.
 
 6.5 Cumulative Oil Production
 
 Cumulative oil production is calculated by adding daily oil production across successive records for each well.
 
-Cumulative Oil = Σ (Daily Oil Rate × Production Time)
+[
+N_p=\sum_{i=1}^{n} Q_{o,i}\Delta t_i
+]
 
-The implementation assumes each record represents one full production day. Therefore, cumulative oil is calculated using the running sum of daily oil rates.
+Where:
+
+* (N_p) = Cumulative oil production.
+* (Q_{o,i}) = Oil production rate for record (i).
+* (\Delta t_i) = Production time represented by the record.
+
+Implementation assumption: Each record represents one full production day. Therefore, the implementation calculates cumulative oil using a running sum of daily oil rates.
 
 7. Data Cleaning and Validation
 
@@ -148,7 +189,13 @@ The data-cleaning module performs the following operations:
 * Removes duplicate well/date records.
 * Sorts records by well and date.
 
-A data quality report records the original number of records, cleaned records, removed records, missing values, and remaining duplicates.
+A data quality report records:
+
+* Original number of records.
+* Number of cleaned records.
+* Number of removed records.
+* Missing values after cleaning.
+* Remaining duplicate records.
 
 8. Production Analysis
 
@@ -171,30 +218,33 @@ It also generates cumulative oil production for each well.
 
 The visualization module generates six charts.
 
-1. Daily Oil Production Trends — compares daily oil production rates across the five wells.
-2. Daily Gas Production Trends — compares daily gas production rates.
-3. Daily Water Production Trends — displays daily water production behaviour.
-4. Cumulative Oil Production — compares cumulative oil production between wells.
-5. Daily Water Cut Trends — displays changes in water cut over time.
-6. Average Oil Production Rate by Well — compares average oil production rates.
+No.	Visualization	Purpose
+1	Daily Oil Production Trends	Compares daily oil production rates across the five wells
+2	Daily Gas Production Trends	Compares daily gas production rates
+3	Daily Water Production Trends	Displays daily water production behaviour
+4	Cumulative Oil Production	Compares cumulative oil production between wells
+5	Daily Water Cut Trends	Displays changes in water cut over time
+6	Average Oil Production Rate by Well	Compares average oil production rates
 
 All charts include appropriate titles, engineering units, axis labels, and legends where applicable.
 
-Generated charts are saved in:
+Generated Chart Directory
 
 reports/figures/
 
+The visualization module automatically creates this directory when generating charts.
+
 10. Installation
 
-Clone the repository:
+Step 1: Clone the Repository
 
 git clone https://github.com/Ibrahim26169658/petroleum-data-visualization.git
 
-Enter the project directory:
+Step 2: Enter the Project Directory
 
 cd petroleum-data-visualization
 
-Install the required dependencies:
+Step 3: Install Dependencies
 
 pip install -r requirements.txt
 
@@ -202,19 +252,19 @@ pip install -r requirements.txt
 
 Execute the modules in the following order.
 
-Step 1: Generate the raw dataset
+Step 1: Generate the Raw Dataset
 
 python -m src.dataset_generator
 
-Step 2: Clean and validate the dataset
+Step 2: Clean and Validate the Dataset
 
 python -m src.data_cleaning
 
-Step 3: Analyze production performance
+Step 3: Analyze Production Performance
 
 python -m src.production_analysis
 
-Step 4: Generate visualization charts
+Step 4: Generate Visualization Charts
 
 python -m src.visualization
 
@@ -224,7 +274,7 @@ The generated datasets are saved under data/, while the six visualization charts
 
 The project uses Python’s built-in unittest framework.
 
-Run all tests:
+Run All Tests
 
 python -m unittest discover -s tests -v
 
@@ -237,9 +287,17 @@ Production Analysis	18
 Visualization	11
 Total	53
 
-Verification result: 53 passed, 0 failed, 0 errors.
+Verification Result: 53 passed, 0 failed, 0 errors.
 
-The tests cover data generation, validation, cleaning, production calculations, cumulative production, chart generation, and input handling.
+The tests cover:
+
+* Data generation and reproducibility.
+* Input validation.
+* Data cleaning and quality reporting.
+* Production calculations.
+* Cumulative oil calculations.
+* Visualization input preparation.
+* Chart generation and file creation.
 
 13. Limitations
 
@@ -254,7 +312,7 @@ The tests cover data generation, validation, cleaning, production calculations, 
 Potential future development includes:
 
 * Integration of real petroleum production datasets.
-* Interactive dashboards.
+* Interactive production dashboards.
 * Production forecasting using machine learning.
 * Anomaly detection in production data.
 * Decline curve analysis.
@@ -279,4 +337,6 @@ It provides a foundation for more advanced petroleum data analytics and AI-drive
 
 ⸻
 
-Disclaimer: This project is an educational software prototype. Its synthetic data and calculations should not be used as a substitute for validated field data, engineering review, or operational decision-making.
+Disclaimer
+
+This project is an educational software prototype. Its synthetic data and calculations should not be used as a substitute for validated field data, engineering review, or operational decision-making.
