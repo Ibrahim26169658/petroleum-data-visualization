@@ -46,8 +46,6 @@ The main objectives are to:
 
 ## 4. Project Architecture
 
-## 4. Project Architecture
-
 ```text
 petroleum-data-visualization/
 │
