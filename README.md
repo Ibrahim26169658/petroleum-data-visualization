@@ -1,10 +1,8 @@
-# Petroleum Data Visualization 
+Petroleum Data Visualization
 
 A Python-based Petroleum Engineering project for generating, cleaning, analyzing, and visualizing simulated oil and gas production data across multiple wells.
 
-⸻
-
-## 1. Project Overview.
+1. Project Overview
 
 Petroleum production data contains important information used to understand well performance, monitor production trends, and compare operating behaviour between wells.
 
@@ -70,13 +68,19 @@ petroleum-data-visualization/
 │
 ├── reports/
 │   └── figures/
+│       ├── oil_production_trend.png
+│       ├── gas_production_trend.png
+│       ├── water_production_trend.png
+│       ├── cumulative_oil_production.png
+│       ├── water_cut_trend.png
+│       └── average_oil_rate_comparison.png
 │
 ├── requirements.txt
 ├── README.md
 ├── LICENSE
 └── .gitignore
 
-Generated datasets and charts are created when the relevant scripts are executed. The data/ and reports/ directories may therefore be empty before running the project.
+Generated datasets are created when the relevant scripts are executed. The data/ directories may therefore be empty before running the project. The six visualization charts are published under reports/figures/.
 
 5. Dataset Description
 
@@ -150,7 +154,7 @@ Unit: MSCF/STB.
 6.4 Average Production Rate
 
 [
-Q_{\text{avg}}=\frac{\sum Q_i}{n}
+Q_{\text{avg}}=\frac{\sum_{i=1}^{n}Q_i}{n}
 ]
 
 Where:
@@ -163,7 +167,7 @@ Where:
 Cumulative oil production is calculated by adding daily oil production across successive records for each well.
 
 [
-N_p=\sum_{i=1}^{n} Q_{o,i}\Delta t_i
+N_p=\sum_{i=1}^{n}Q_{o,i}\Delta t_i
 ]
 
 Where:
@@ -228,11 +232,21 @@ No.	Visualization	Purpose
 
 All charts include appropriate titles, engineering units, axis labels, and legends where applicable.
 
-Generated Chart Directory
+Generated Visualization Charts
 
-reports/figures/
+1. Daily Oil Production Trends
 
-The visualization module automatically creates this directory when generating charts.
+2. Daily Gas Production Trends
+
+3. Daily Water Production Trends
+
+4. Cumulative Oil Production
+
+5. Daily Water Cut Trends
+
+6. Average Oil Production Rate by Well
+
+The visualization module automatically creates the reports/figures/ directory when generating charts.
 
 10. Installation
 
@@ -254,19 +268,19 @@ Execute the modules in the following order.
 
 Step 1: Generate the Raw Dataset
 
-python -m src.dataset_generator
+python src/dataset_generator.py
 
 Step 2: Clean and Validate the Dataset
 
-python -m src.data_cleaning
+python src/data_cleaning.py
 
 Step 3: Analyze Production Performance
 
-python -m src.production_analysis
+python src/production_analysis.py
 
 Step 4: Generate Visualization Charts
 
-python -m src.visualization
+python src/visualization.py
 
 The generated datasets are saved under data/, while the six visualization charts are saved under reports/figures/.
 
