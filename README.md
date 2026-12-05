@@ -21,7 +21,7 @@ Project Classification: Educational Petroleum Engineering and Python portfolio p
 
 Data Classification: Synthetic/simulated data, not actual field measurements.
 
-2. Project Objectives
+## 2. Project Objectives
 
 The main objectives are to:
 
@@ -32,7 +32,7 @@ The main objectives are to:
 5. Visualize production trends using Python.
 6. Demonstrate software testing and structured project development.
 
-3. Technologies Used
+## 3. Technologies Used
 
 Technology	Purpose
 Python	Main programming language
@@ -43,7 +43,7 @@ unittest	Automated testing
 Git and GitHub	Version control and project hosting
 Google Colab	Development and execution environment
 
-4. Project Architecture
+## 4. Project Architecture
 
 petroleum-data-visualization/
 │
@@ -84,7 +84,7 @@ petroleum-data-visualization/
 
 Generated datasets and charts are created when the relevant scripts are executed. The data/ and reports/ directories may therefore be empty before running the project.
 
-5. Dataset Description
+## 5. Dataset Description
 
 The dataset contains simulated daily production records for five wells over 30 days.
 
@@ -111,7 +111,7 @@ water_cut	Water fraction of total liquid production	%
 
 The dataset generator uses a fixed random seed by default to support reproducible results.
 
-6. Engineering Calculations
+## 6. Engineering Calculations
 
 6.1 Water Cut
 
@@ -180,7 +180,7 @@ Where:
 
 Implementation assumption: Each record represents one full production day. Therefore, the implementation calculates cumulative oil using a running sum of daily oil rates.
 
-7. Data Cleaning and Validation
+## 7. Data Cleaning and Validation
 
 The data-cleaning module performs the following operations:
 
@@ -205,7 +205,7 @@ The data quality report records:
 * Missing values after cleaning.
 * Remaining duplicate records.
 
-8. Production Analysis
+## 8. Production Analysis
 
 The production analysis module calculates performance indicators for each well, including:
 
@@ -222,7 +222,7 @@ The production analysis module calculates performance indicators for each well, 
 
 It also generates cumulative oil production for each well.
 
-9. Production Visualizations
+## 9. Production Visualizations
 
 The visualization module generates six engineering charts.
 
@@ -256,7 +256,7 @@ reports/figures/
 
 The visualization module automatically creates this directory when generating charts.
 
-10. Installation
+## 10. Installation
 
 Step 1: Clone the Repository
 
@@ -270,7 +270,7 @@ Step 3: Install Dependencies
 
 pip install -r requirements.txt
 
-11. Running the Project
+## 11. Running the Project
 
 Execute the modules in the following order from the project root directory.
 
@@ -292,7 +292,7 @@ python src/visualization.py
 
 The generated datasets are saved under data/, while the six visualization charts are saved under reports/figures/.
 
-12. Automated Testing
+## 12. Automated Testing
 
 The project uses Python’s built-in unittest framework.
 
@@ -321,7 +321,7 @@ The tests cover:
 * Visualization input preparation.
 * Chart generation and file creation.
 
-13. Limitations
+## 13. Limitations
 
 * The dataset is simulated and does not represent actual field production measurements.
 * The project is intended for educational and analytical demonstration.
@@ -329,7 +329,7 @@ The tests cover:
 * The project does not include real-time production monitoring.
 * The calculations and outputs are not certified for operational engineering decisions.
 
-14. Future Improvements
+## 14. Future Improvements
 
 Potential future development includes:
 
@@ -342,7 +342,7 @@ Potential future development includes:
 * Automated engineering reporting.
 * AI-assisted production data interpretation.
 
-15. Author
+## 15. Author
 
 Ibrahim Adnan Aminu
 
