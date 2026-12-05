@@ -1,10 +1,10 @@
-Petroleum Data Visualization
+# Petroleum Data Visualization 
 
 A Python-based Petroleum Engineering project for generating, cleaning, analyzing, and visualizing simulated oil and gas production data across multiple wells.
 
 ⸻
 
-1. Project Overview
+## 1. Project Overview.
 
 Petroleum production data contains important information used to understand well performance, monitor production trends, and compare operating behaviour between wells.
 
