@@ -1,4 +1,4 @@
-# Petroleum Data Visualization
+# Project 03 — Petroleum Data Visualization
 
 A Python-based Petroleum Engineering project for generating, cleaning, analyzing, and visualizing simulated oil and gas production data across multiple wells.
 
@@ -467,7 +467,7 @@ This README provides the main project overview.
 
 For detailed explanations of the project architecture, modules, calculations, installation, execution, testing, limitations, and independent use, see:
 
-[KADAB Project 02 Complete Manual](KADAB_PROJECT_02_COMPLETE_MANUAL.md)
+[KADAB Project 03 Complete Manual](KADAB_PROJECT_03_COMPLETE_MANUAL.md)
 
 ## 16. Author
 
