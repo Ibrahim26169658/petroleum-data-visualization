@@ -398,3 +398,63 @@ It provides a foundation for more advanced petroleum data analytics and AI-drive
 Disclaimer
 
 This project is an educational software prototype. Its synthetic data and calculations should not be used as a substitute for validated field data, engineering review, or operational decision-making.
+
+<!-- BEGIN KADAB PROJECT INVENTORY -->
+
+## Complete Project Manual
+
+The full 21-chapter project documentation is available here:
+
+[Read the KADAB Project 02 Complete Manual](KADAB_PROJECT_02_COMPLETE_MANUAL.md)
+
+The manual covers project architecture, installation,
+execution, data generation, cleaning, analysis, formulas,
+visualization, testing, verification, and limitations.
+
+## Current Project File Inventory
+
+```text
+petroleum-data-visualization-main/
+├── data
+│   ├── processed
+│   │   ├── cleaned_production.csv
+│   │   ├── cumulative_oil_production.csv
+│   │   └── well_performance_summary.csv
+│   └── raw
+│       └── petroleum_production.csv
+├── reports
+│   ├── figures
+│   │   ├── average_oil_rate_comparison.png
+│   │   ├── cumulative_oil_production.png
+│   │   ├── gas_production_trend.png
+│   │   ├── oil_production_trend.png
+│   │   ├── water_cut_trend.png
+│   │   └── water_production_trend.png
+│   ├── average_oil_rate_comparison.png
+│   ├── cumulative_oil_production.png
+│   ├── figures.
+│   ├── gas_production_trend.png
+│   ├── oil_production_trend.png
+│   ├── water_cut_trend.png
+│   └── water_production_trend.png
+├── src
+│   ├── data_cleaning.py
+│   ├── dataset_generator.py
+│   ├── production_analysis.py
+│   └── visualization.py
+├── tests
+│   ├── __init__.py
+│   ├── test_data_cleaning.py
+│   ├── test_dataset_generator.py
+│   ├── test_production_analysis.py
+│   └── test_visualization.py
+├── .gitignore
+├── KADAB_PROJECT_02_COMPLETE_MANUAL.md
+├── LICENSE
+├── README.md
+└── requirements.txt
+```
+
+This inventory is generated from the current project directory.
+
+<!-- END KADAB PROJECT INVENTORY -->
