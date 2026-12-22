@@ -3,6 +3,7 @@
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 
@@ -53,7 +54,8 @@ def clean_dataset(data):
     # Convert dates to datetime.
     cleaned["date"] = pd.to_datetime(
         cleaned["date"],
-        errors="coerce"
+        errors="coerce",
+        format="mixed"
     )
 
     # Remove records with missing dates or well names.
@@ -81,6 +83,13 @@ def clean_dataset(data):
     cleaned = cleaned.dropna(
         subset=NUMERIC_COLUMNS
     )
+
+    # Remove infinite and non-finite numeric measurements.
+    finite_mask = np.isfinite(
+        cleaned[NUMERIC_COLUMNS]
+    ).all(axis=1)
+
+    cleaned = cleaned[finite_mask].copy()
 
     # Production rates cannot be negative.
     for column in [

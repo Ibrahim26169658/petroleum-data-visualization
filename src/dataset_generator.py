@@ -1,10 +1,10 @@
-
 """Petroleum Data Visualization - Dataset Generator."""
 
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
 
 WELL_NAMES = [
     "TAURA-01",
@@ -14,9 +14,12 @@ WELL_NAMES = [
     "BUK-01",
 ]
 
+# Synthetic simulation boundary, not a field operating limit.
+MIN_FLOWING_PRESSURE_PSI = 100.0
+
 
 def generate_dataset(start_date="2026-01-01", days=30, seed=42):
-    """Generate simulated daily production records."""
+    """Generate reproducible synthetic daily production records."""
 
     if isinstance(days, bool) or not isinstance(days, int):
         raise TypeError("Days must be an integer.")
@@ -27,9 +30,23 @@ def generate_dataset(start_date="2026-01-01", days=30, seed=42):
     if isinstance(seed, bool) or not isinstance(seed, int):
         raise TypeError("Seed must be an integer.")
 
-    rng = np.random.default_rng(seed)
-    dates = pd.date_range(start=start_date, periods=days, freq="D")
+    if seed < 0:
+        raise ValueError("Seed must be a non-negative integer.")
 
+    if start_date is None or start_date == "":
+        raise ValueError("Start date must be a valid date.")
+
+    try:
+        start = pd.Timestamp(start_date)
+        if pd.isna(start):
+            raise ValueError("Start date cannot be missing.")
+        dates = pd.date_range(start=start, periods=days, freq="D")
+    except (TypeError, ValueError, OverflowError) as error:
+        raise ValueError(
+            f"Invalid start date: {start_date!r}"
+        ) from error
+
+    rng = np.random.default_rng(seed)
     records = []
 
     for index, well in enumerate(WELL_NAMES):
@@ -44,9 +61,15 @@ def generate_dataset(start_date="2026-01-01", days=30, seed=42):
             water = initial_water * (1 + 0.003 * day) + rng.normal(0, 3)
             pressure = initial_pressure - 2 * day + rng.normal(0, 8)
 
-            oil = max(0, oil)
-            gas = max(0, gas)
-            water = max(0, water)
+            oil = max(0.0, oil)
+            gas = max(0.0, gas)
+            water = max(0.0, water)
+
+            # Apply the documented synthetic pressure boundary.
+            pressure = max(
+                MIN_FLOWING_PRESSURE_PSI,
+                pressure
+            )
 
             total_liquid = oil + water
             water_cut = (

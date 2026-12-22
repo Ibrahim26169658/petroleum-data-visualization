@@ -4,6 +4,7 @@
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 
@@ -48,6 +49,30 @@ def validate_visualization_data(data):
     if data["well_name"].isna().any():
         raise ValueError("Well names cannot be missing.")
 
+    well_names = data["well_name"].astype("string").str.strip()
+
+    if well_names.eq("").any():
+        raise ValueError("Well names cannot be blank.")
+
+    parsed_dates = pd.to_datetime(
+        data["date"],
+        errors="coerce",
+        format="mixed"
+    )
+
+    if parsed_dates.isna().any():
+        raise ValueError("Dates contain missing or invalid values.")
+
+    duplicate_mask = pd.DataFrame({
+        "well_name": well_names,
+        "date": parsed_dates
+    }).duplicated()
+
+    if duplicate_mask.any():
+        raise ValueError(
+            "Duplicate well/date records are not allowed."
+        )
+
     for column in NUMERIC_COLUMNS:
         if not pd.api.types.is_numeric_dtype(data[column]):
             raise TypeError(
@@ -58,6 +83,25 @@ def validate_visualization_data(data):
             raise ValueError(
                 f"{column} contains missing values."
             )
+
+        if not np.isfinite(data[column]).all():
+            raise ValueError(
+                f"{column} contains non-finite values."
+            )
+
+    production_columns = [
+        "oil_rate", "gas_rate", "water_rate"
+    ]
+
+    if (data[production_columns] < 0).any().any():
+        raise ValueError("Production rates cannot be negative.")
+
+    if (data["flowing_pressure"] <= 0).any():
+        raise ValueError("Flowing pressure must be positive.")
+
+    if ((data["water_cut"] < 0) |
+            (data["water_cut"] > 100)).any():
+        raise ValueError("Water cut must be between 0 and 100.")
 
     return True
 
