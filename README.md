@@ -71,7 +71,8 @@ petroleum-data-visualization/
 │   └── test_visualization.py
 │
 ├── reports/
-│       ├── oil_production_trend.png
+│       └── figures/
+│           ├── oil_production_trend.png
 │       ├── gas_production_trend.png
 │       ├── water_production_trend.png
 │       ├── cumulative_oil_production.png
@@ -112,6 +113,8 @@ Dataset Variables
 | water_cut | Water fraction of total liquid production | % |
 
 The dataset generator uses a fixed random seed by default to support reproducible results.
+**Simulation constraint:** The dataset generator applies a minimum flowing-pressure floor of 100 psi. This is an artificial constraint for synthetic data generation, not a validated reservoir or field operating limit.
+
 
 ## 6. Engineering Calculations
 
@@ -243,27 +246,27 @@ All charts include appropriate titles, engineering units, axis labels, and legen
 
 ### 1. Daily Oil Production Trends
 
-![Daily Oil Production Trends](reports/oil_production_trend.png)
+![Daily Oil Production Trends](reports/figures/oil_production_trend.png)
 
 ### 2. Daily Gas Production Trends
 
-![Daily Gas Production Trends](reports/gas_production_trend.png)
+![Daily Gas Production Trends](reports/figures/gas_production_trend.png)
 
 ### 3. Daily Water Production Trends
 
-![Daily Water Production Trends](reports/water_production_trend.png)
+![Daily Water Production Trends](reports/figures/water_production_trend.png)
 
 ### 4. Cumulative Oil Production
 
-![Cumulative Oil Production](reports/cumulative_oil_production.png)
+![Cumulative Oil Production](reports/figures/cumulative_oil_production.png)
 
 ### 5. Daily Water Cut Trends
 
-![Daily Water Cut Trends](reports/water_cut_trend.png)
+![Daily Water Cut Trends](reports/figures/water_cut_trend.png)
 
 ### 6. Average Oil Production Rate by Well
 
-![Average Oil Production Rate by Well](reports/average_oil_rate_comparison.png)
+![Average Oil Production Rate by Well](reports/figures/average_oil_rate_comparison.png)
 
 ### Generated Chart Directory
 
@@ -335,13 +338,13 @@ python -m unittest discover -s tests -v
 
 | Test Module | Tests Passed |
 |---|---:|
-| Dataset Generator | 11 |
-| Data Cleaning | 13 |
-| Production Analysis | 18 |
-| Visualization | 11 |
-| **Total** | **53** |
+| Dataset Generator | 24 |
+| Data Cleaning | 21 |
+| Production Analysis | 26 |
+| Visualization | 18 |
+| **Total** | **89** |
 
-Verification Result: 53 passed, 0 failed, 0 errors.
+Combined test verification: 89 passed, 0 failed, 0 errors. All four test modules passed together in 8.406 seconds.
 
 The tests cover:
 
