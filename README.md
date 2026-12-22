@@ -354,12 +354,6 @@ The visualization module generates six engineering charts.
 
 ![Average Oil Rate](reports/figures/average_oil_rate_comparison.png)
 
-Charts are saved under:
-
-`reports/figures/`
-
-The visualization module creates this directory automatically.
-
 ## 10. Installation
 
 ### Step 1: Clone the Repository
@@ -473,7 +467,7 @@ This README provides the main project overview.
 
 For detailed explanations of the project architecture, modules, calculations, installation, execution, testing, limitations, and independent use, see:
 
-`KADAB_PROJECT_02_COMPLETE_MANUAL.md`
+[KADAB Project 02 Complete Manual](KADAB_PROJECT_02_COMPLETE_MANUAL.md)
 
 ## 16. Author
 
