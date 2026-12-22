@@ -129,5 +129,67 @@ class TestVisualization(unittest.TestCase):
                 )
 
 
+    def test_blank_well_name_rejected(self):
+        invalid = self.data.copy()
+        invalid.loc[0, "well_name"] = "   "
+
+        with self.assertRaises(ValueError):
+            validate_visualization_data(invalid)
+
+    def test_infinite_measurements_rejected(self):
+        for column in [
+            "oil_rate", "gas_rate", "water_rate",
+            "flowing_pressure", "water_cut"
+        ]:
+            for value in [float("inf"), float("-inf")]:
+                with self.subTest(column=column, value=value):
+                    invalid = self.data.copy()
+                    invalid[column] = invalid[column].astype(float)
+                    invalid.loc[0, column] = value
+
+                    with self.assertRaises(ValueError):
+                        validate_visualization_data(invalid)
+
+    def test_negative_production_rejected(self):
+        for column in ["oil_rate", "gas_rate", "water_rate"]:
+            invalid = self.data.copy()
+            invalid.loc[0, column] = -1
+
+            with self.subTest(column=column):
+                with self.assertRaises(ValueError):
+                    validate_visualization_data(invalid)
+
+    def test_non_positive_pressure_rejected(self):
+        invalid = self.data.copy()
+        invalid.loc[0, "flowing_pressure"] = 0
+
+        with self.assertRaises(ValueError):
+            validate_visualization_data(invalid)
+
+    def test_water_cut_outside_range_rejected(self):
+        for value in [-1, 101]:
+            invalid = self.data.copy()
+            invalid.loc[0, "water_cut"] = value
+
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    validate_visualization_data(invalid)
+
+    def test_invalid_date_rejected(self):
+        invalid = self.data.copy()
+        invalid.loc[0, "date"] = "not-a-date"
+
+        with self.assertRaises(ValueError):
+            validate_visualization_data(invalid)
+
+    def test_duplicate_well_date_rejected(self):
+        invalid = self.data.copy()
+        invalid.loc[1, "date"] = invalid.loc[0, "date"]
+        invalid.loc[1, "well_name"] = invalid.loc[0, "well_name"]
+
+        with self.assertRaises(ValueError):
+            validate_visualization_data(invalid)
+
+
 if __name__ == "__main__":
     unittest.main()

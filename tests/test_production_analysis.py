@@ -188,5 +188,72 @@ class TestProductionAnalysis(unittest.TestCase):
         )
 
 
+    def test_infinite_measurements_rejected(self):
+        for column in [
+            "oil_rate",
+            "gas_rate",
+            "water_rate",
+            "flowing_pressure",
+            "water_cut",
+        ]:
+            for value in [float("inf"), float("-inf")]:
+                with self.subTest(column=column, value=value):
+                    invalid = self.data.copy()
+                    invalid[column] = invalid[column].astype(float)
+                    invalid.loc[0, column] = value
+
+                    with self.assertRaises(ValueError):
+                        validate_analysis_data(invalid)
+
+    def test_non_positive_pressure_rejected(self):
+        for value in [0, -1]:
+            invalid = self.data.copy()
+            invalid.loc[0, "flowing_pressure"] = value
+
+            with self.assertRaises(ValueError):
+                validate_analysis_data(invalid)
+
+    def test_water_cut_outside_range_rejected(self):
+        for value in [-1, 101]:
+            invalid = self.data.copy()
+            invalid.loc[0, "water_cut"] = value
+
+            with self.assertRaises(ValueError):
+                validate_analysis_data(invalid)
+
+    def test_missing_well_name_rejected(self):
+        invalid = self.data.copy()
+        invalid.loc[0, "well_name"] = None
+
+        with self.assertRaises(ValueError):
+            validate_analysis_data(invalid)
+
+    def test_blank_well_name_rejected(self):
+        invalid = self.data.copy()
+        invalid.loc[0, "well_name"] = "   "
+
+        with self.assertRaises(ValueError):
+            validate_analysis_data(invalid)
+
+    def test_invalid_date_rejected(self):
+        invalid = self.data.copy()
+        invalid.loc[0, "date"] = "not-a-date"
+
+        with self.assertRaises(ValueError):
+            validate_analysis_data(invalid)
+
+    def test_duplicate_well_date_rejected(self):
+        invalid = pd.concat(
+            [self.data, self.data.iloc[[0]]],
+            ignore_index=True
+        )
+
+        with self.assertRaises(ValueError):
+            validate_analysis_data(invalid)
+
+    def test_same_date_for_different_wells_allowed(self):
+        self.assertTrue(validate_analysis_data(self.data))
+
+
 if __name__ == "__main__":
     unittest.main()
